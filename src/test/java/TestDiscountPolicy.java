@@ -20,12 +20,6 @@ public class TestDiscountPolicy {
     }
 
     @ParameterizedTest
-    @ValueSource(doubles = {-10.0, 120.0})
-    void percentDiscountRejectsInvalidValues(double percent) {
-        assertThrows(IllegalArgumentException.class, () -> new PercentDiscountPolicy(percent));
-    }
-
-    @ParameterizedTest
     @CsvSource({
             "0.00, 0.0",
             "100.00, 0.0",
@@ -40,7 +34,11 @@ public class TestDiscountPolicy {
         assertTrue(result.cents() >= 0);
         assertTrue(result.cents() <= base.cents());
     }
-
+    @ParameterizedTest
+    @ValueSource(doubles = {-10.0, 120.0})
+    void percentDiscountRejectsInvalidValues(double percent) {
+        assertThrows(IllegalArgumentException.class, () -> new PercentDiscountPolicy(percent));
+    }
     @ParameterizedTest
     @CsvSource({
             "0.00",
